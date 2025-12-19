@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="formulario-wrapper">
+            <h1>Formulario de Registro</h1>
+            
+            <form id="formulario">
+                <!-- Tipo de Documento -->
+                <div class="grupo-form">
+                    <label for="tipoDocumento">Tipo de Documento:</label>
+                    <select id="tipoDocumento" name="tipo_documento" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="cedula">Cédula</option>
+                        <option value="pasaporte">Pasaporte</option>
+                        <option value="carnetExtrangeria">Carnet Extranjería</option>
+                    </select>
+                </div>
+
+                <!-- Documento -->
+                <div class="grupo-form">
+                    <label for="documento">Documento:</label>
+                    <input type="text" id="documento" name="documento" required>
+                    <span id="docMensaje" class="mensaje"></span>
+                </div>
+
+                <!-- Nombre -->
+                <div class="grupo-form">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                    <span id="nombreMensaje" class="mensaje-error"></span>
+                </div>
+
+                <!-- Edad -->
+                <div class="grupo-form">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" name="edad" required>
+                    <span id="edadMensaje" class="mensaje-error"></span>
+                </div>
+
+                <!-- Género con búsqueda -->
+                <div class="grupo-form">
+                    <label for="generoSearch">Género:</label>
+                    <div class="select-wrapper">
+                        <input type="text" id="generoSearch" placeholder="Buscar género..." class="search-input">
+                        <select id="genero" name="genero" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="femenino">Femenino</option>
+                            <option value="otro">Otro</option>
+                            <option value="prefiero_no_decir">Prefiero no decir</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Multi Select - Intereses -->
+                <div class="grupo-form">
+                    <label for="intereses">Intereses (puedes seleccionar varios):</label>
+                    <div class="multiselect">
+                        <div class="multiselect-header">
+                            <input type="text" id="interesesSearch" placeholder="Buscar intereses..." class="search-input">
+                        </div>
+                        <div id="interesesList" class="multiselect-list">
+                            <label><input type="checkbox" name="intereses" value="deportes"> Deportes</label>
+                            <label><input type="checkbox" name="intereses" value="musica"> Música</label>
+                            <label><input type="checkbox" name="intereses" value="lectura"> Lectura</label>
+                            <label><input type="checkbox" name="intereses" value="viajes"> Viajes</label>
+                            <label><input type="checkbox" name="intereses" value="tecnologia"> Tecnología</label>
+                            <label><input type="checkbox" name="intereses" value="gastronomia"> Gastronomía</label>
+                            <label><input type="checkbox" name="intereses" value="arte"> Arte</label>
+                            <label><input type="checkbox" name="intereses" value="fotografia"> Fotografía</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coordenadas -->
+                <div class="grupo-form">
+                    <label>Coordenadas del Dispositivo:</label>
+                    <div class="coordenadas-info">
+                        <input type="hidden" id="latitud" name="latitud">
+                        <input type="hidden" id="longitud" name="longitud">
+                        <p id="coordMensaje" class="coordenada-texto">Ubicación: En espera...</p>
+                        <button type="button" id="btnCoordenadas" class="btn-secundario">Capturar Coordenadas</button>
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="grupo-botones">
+                    <button type="submit" class="btn-primario">Enviar Formulario</button>
+                    <button type="reset" class="btn-secundario">Limpiar</button>
+                </div>
+            </form>
+
+            <!-- Mensajes -->
+            <div id="respuesta" class="respuesta"></div>
+
+            <!-- Tabla de registros -->
+            <div id="registrosContainer" class="registros-container" style="display: none;">
+                <h2>Registros Guardados</h2>
+                <table id="tablaRegistros" class="tabla-registros">
+                    <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>Género</th>
+                            <th>Intereses</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyTabla">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/validaciones.js"></script>
+</body>
+</html>

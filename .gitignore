@@ -1,0 +1,23 @@
+# Configuración sensible
+config/config.php
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencias (si las agregas después)
+node_modules/
+vendor/
+
+# Logs
+*.log
+
+# Base de datos
+*.db
+*.sqlite
